@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- ====================== SEO · REEMPLAZA LOS [CORCHETES] ====================== -->
+<title>[Tu Nombre Completo] — Diseñador, ilustrador y fotógrafo en [Ciudad], [País]</title>
+<meta name="description" content="[Tu Nombre Completo] es diseñador, ilustrador y fotógrafo en [Ciudad]. Explora sus tres portafolios: diseño, dibujo e ilustración, y fotografía.">
+<meta name="author" content="[Tu Nombre Completo]">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://[TU-USUARIO].github.io/">
+<meta name="theme-color" content="#0E1512">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="[Tu Nombre Completo]">
+<meta property="og:title" content="[Tu Nombre Completo] — Diseño, dibujo y fotografía">
+<meta property="og:description" content="Tres disciplinas, una sola mirada. Portafolios de diseño, ilustración y fotografía.">
+<meta property="og:url" content="https://[TU-USUARIO].github.io/">
+<meta property="og:image" content="https://[TU-USUARIO].github.io/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://[TU-USUARIO].github.io/#persona",
+      "name": "[Tu Nombre Completo]",
+      "alternateName": ["[Apodo o nombre artístico]"],
+      "url": "https://[TU-USUARIO].github.io/",
+      "image": "https://[TU-USUARIO].github.io/assets/og.jpg",
+      "jobTitle": "Diseñador, ilustrador y fotógrafo",
+      "description": "Diseñador, ilustrador y fotógrafo en [Ciudad].",
+      "address": {"@type": "PostalAddress", "addressLocality": "[Ciudad]", "addressCountry": "[CO]"},
+      "knowsAbout": ["Diseño gráfico", "Ilustración", "Dibujo", "Fotografía"],
+      "sameAs": [
+        "https://www.instagram.com/[usuario]",
+        "https://www.behance.net/[usuario]",
+        "https://www.linkedin.com/in/[usuario]",
+        "https://github.com/[TU-USUARIO]"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://[TU-USUARIO].github.io/#web",
+      "url": "https://[TU-USUARIO].github.io/",
+      "name": "[Tu Nombre Completo]",
+      "inLanguage": "es",
+      "publisher": {"@id": "https://[TU-USUARIO].github.io/#persona"}
+    },
+    {
+      "@type": "ItemList",
+      "name": "Portafolios de [Tu Nombre Completo]",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Portafolio de diseño", "url": "https://[TU-USUARIO].github.io/diseno/"},
+        {"@type": "ListItem", "position": 2, "name": "Portafolio de dibujo e ilustración", "url": "https://[TU-USUARIO].github.io/dibujo/"},
+        {"@type": "ListItem", "position": 3, "name": "Portafolio de fotografía", "url": "https://[TU-USUARIO].github.io/fotografia/"}
+      ]
+    }
+  ]
+}
+</script>
+<style>
+/* ====================== PERSONALIZACIÓN · COLORES ======================
+   Cambia estos valores cuando tengas la paleta definitiva. */
+:root{
+  --diseno-bg:#E9ECFF;  --diseno-ink:#1A1F6B;  --diseno-accent:#2B3BFF;
+  --dibujo-bg:#FFD9E0;  --dibujo-ink:#3B0F1E;  --dibujo-accent:#E8264F;
+  --foto-bg:#0E1512;    --foto-ink:#F3EEE3;    --foto-accent:#FFB23E;
+  --f-display:"Arial Black","Helvetica Neue",Arial,sans-serif;   /* tipografía principal (cámbiala por la de tus logos) */
+  --f-hand:Georgia,"Times New Roman",serif;                       /* tipografía del dibujo */
+  --f-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;       /* tipografía de fotografía */
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:#0E1512;color:#fff;font-family:var(--f-display);overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--foto-accent);outline-offset:-6px}
+
+/* Nombre grande que cruza los tres paneles */
+.nombre{position:fixed;inset:auto 0 0 0;z-index:5;padding:0 3vw 2.2vh;pointer-events:none;mix-blend-mode:difference;color:#fff}
+.nombre h1{font-size:clamp(2.2rem,9.5vw,9rem);line-height:.86;letter-spacing:-.045em;font-weight:900;text-transform:none}
+.nombre p{font:500 clamp(.8rem,1.2vw,1rem)/1.3 var(--f-mono);margin-top:1vh;max-width:46ch}
+
+.portal{display:flex;height:100svh;width:100%}
+.panel{position:relative;flex:1 1 0;min-width:0;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-start;padding:3vh 2vw;transition:flex-grow .7s cubic-bezier(.2,.8,.2,1)}
+.panel:hover,.panel:focus-within,.panel.activo{flex-grow:2.3}
+.panel>*{position:relative;z-index:2}
+.logo{height:clamp(44px,7vh,72px);width:auto;max-width:180px;display:flex;align-items:center}
+.logo img{max-height:100%;max-width:100%}
+/* Marcador de posición del logo: se oculta solo cuando agregas el <img src> */
+.logo .ph{width:clamp(44px,7vh,72px);aspect-ratio:1;border:2px dashed currentColor;border-radius:50%;display:grid;place-items:center;font:700 .7rem var(--f-mono);opacity:.7}
+.titulo{margin-top:auto;margin-bottom:22vh;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.panel:hover .titulo,.panel.activo .titulo{transform:translateY(-1.5vh)}
+.titulo h2{font-size:clamp(1.9rem,4.4vw,4.6rem);line-height:.9;letter-spacing:-.04em}
+.titulo span.sub{display:block;margin-top:1.2vh;font:500 clamp(.8rem,1vw,.95rem)/1.35 var(--f-mono);max-width:30ch;opacity:.85}
+.entrar{display:inline-flex;align-items:center;gap:.7em;margin-top:2vh;padding:.8em 1.2em;border-radius:99px;font:700 .85rem var(--f-mono);background:var(--acc);color:var(--btn);transition:transform .3s,gap .3s}
+.panel:hover .entrar,.panel.activo .entrar{gap:1.2em;transform:translateX(4px)}
+.arte{position:absolute;inset:0;z-index:1;pointer-events:none;transform:translate3d(calc(var(--mx,0)*-14px),calc(var(--my,0)*-14px),0);transition:transform .25s ease-out}
+.cover{position:absolute;inset:0;z-index:3}  /* toda la tarjeta es clicable */
+
+/* 1 · DISEÑO: retícula, geometría exacta */
+.p-diseno{background:var(--diseno-bg);color:var(--diseno-ink);--acc:var(--diseno-accent);--btn:#fff;border-radius:0}
+.p-diseno .arte{background:
+ linear-gradient(var(--diseno-accent) 1px,transparent 1px) 0 0/48px 48px,
+ linear-gradient(90deg,var(--diseno-accent) 1px,transparent 1px) 0 0/48px 48px;opacity:.22}
+.p-diseno .forma{position:absolute;right:-8%;top:18%;width:58%;aspect-ratio:1;background:var(--diseno-accent);border-radius:50%;transition:border-radius .8s,transform .8s}
+.p-diseno .forma.b{right:auto;left:8%;top:44%;width:30%;background:var(--diseno-ink);border-radius:0;transform:rotate(12deg)}
+.p-diseno:hover .forma,.p-diseno.activo .forma{border-radius:12%;transform:rotate(45deg)}
+.p-diseno:hover .forma.b,.p-diseno.activo .forma.b{border-radius:50%;transform:rotate(-20deg)}
+.p-diseno .titulo h2{font-family:var(--f-display)}
+
+/* 2 · DIBUJO: línea a mano, papel */
+.p-dibujo{background:var(--dibujo-bg);color:var(--dibujo-ink);--acc:var(--dibujo-ink);--btn:var(--dibujo-bg)}
+.p-dibujo .titulo h2{font-family:var(--f-hand);font-style:italic;font-weight:400;letter-spacing:-.03em}
+.p-dibujo svg{position:absolute;inset:0;width:100%;height:100%}
+.p-dibujo path{fill:none;stroke:var(--dibujo-accent);stroke-width:5;stroke-linecap:round;stroke-dasharray:1400;stroke-dashoffset:1400;transition:stroke-dashoffset 1.6s ease}
+.p-dibujo path.t{stroke:var(--dibujo-ink);stroke-width:2.5}
+.p-dibujo:hover path,.p-dibujo.activo path{stroke-dashoffset:0}
+.p-dibujo .arte svg{animation:respira 7s ease-in-out infinite alternate}
+@keyframes respira{to{transform:rotate(-2deg) scale(1.04)}}
+
+/* 3 · FOTOGRAFÍA: diafragma, grano, luz */
+.p-foto{background:var(--foto-bg);color:var(--foto-ink);--acc:var(--foto-accent);--btn:#0E1512}
+.p-foto .titulo h2{font-family:var(--f-mono);font-weight:700;letter-spacing:-.06em}
+.p-foto .arte::before{content:"";position:absolute;right:-18%;top:12%;width:90%;aspect-ratio:1;border-radius:50%;
+ background:conic-gradient(from 0deg,#1b2a24,#0E1512 12%,#22362d 25%,#0E1512 37%,#1b2a24 50%,#0E1512 62%,#22362d 75%,#0E1512 87%,#1b2a24);
+ box-shadow:inset 0 0 0 2px #2d4a3c,0 0 80px -10px var(--foto-accent);animation:gira 40s linear infinite;transition:box-shadow .8s}
+.p-foto .arte::after{content:"";position:absolute;right:11%;top:34%;width:30%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,var(--foto-accent) 0,#0E1512 70%);opacity:.35;transition:opacity .6s,transform .8s}
+.p-foto:hover .arte::after,.p-foto.activo .arte::after{opacity:1;transform:scale(1.25)}
+.p-foto .grano{position:absolute;inset:0;z-index:1;opacity:.18;mix-blend-mode:overlay;pointer-events:none;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+@keyframes gira{to{transform:rotate(360deg)}}
+
+/* Entrada única: los paneles se abren como cortinas */
+.panel{clip-path:inset(100% 0 0 0);animation:abre .9s cubic-bezier(.2,.8,.2,1) forwards}
+.panel:nth-child(2){animation-delay:.12s}.panel:nth-child(3){animation-delay:.24s}
+@keyframes abre{to{clip-path:inset(0)}}
+
+/* ====================== MÓVIL / TABLET: apilado ====================== */
+@media (max-width:900px){
+  body{overflow-y:auto}
+  .portal{flex-direction:column;height:auto}
+  .panel{flex:none;min-height:62svh;padding:4vh 6vw}
+  .panel:hover,.panel.activo{flex-grow:0}
+  .nombre{position:relative;mix-blend-mode:normal;background:var(--foto-bg);padding:4vh 6vw 6vh}
+  .nombre h1{font-size:clamp(2.4rem,13vw,4.5rem)}
+  .titulo{margin-bottom:6vh}
+  .titulo h2{font-size:clamp(2.4rem,11vw,4rem)}
+  .titulo span.sub{font-size:.9rem;max-width:34ch}
+  .entrar{padding:1em 1.4em}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.panel{clip-path:none}.p-dibujo path{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<main class="portal" id="portal">
+
+  <!-- 1 · DISEÑO ·  Edita el href para apuntar a tu portafolio -->
+  <section class="panel p-diseno" aria-label="Portafolio de diseño">
+    <div class="arte"><i class="forma"></i><i class="forma b"></i></div>
+    <div class="logo">
+      <!-- LOGO DISEÑO: reemplaza el <span> por <img src="assets/logo-diseno.svg" alt="Logo diseño [Tu Nombre]"> -->
+      <span class="ph">logo</span>
+    </div>
+    <div class="titulo">
+      <h2>Diseño</h2>
+      <span class="sub">Identidad, composición y sistemas visuales.</span>
+      <span class="entrar">Ver portafolio de diseño <b>&rarr;</b></span>
+    </div>
+    <a class="cover" href="./diseno/" aria-label="Entrar al portafolio de diseño"></a>
+  </section>
+
+  <!-- 2 · DIBUJO -->
+  <section class="panel p-dibujo" aria-label="Portafolio de dibujo e ilustración">
+    <div class="arte">
+      <svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path d="M-20 560 C 80 380, 160 700, 250 480 S 380 300, 430 420"/>
+        <path class="t" d="M40 120 C 120 60, 200 200, 300 140 S 360 220, 330 300 C 300 380, 180 330, 150 260"/>
+        <path class="t" d="M60 650 q 40 -60 90 0 t 90 0 t 90 0"/>
+      </svg>
+    </div>
+    <div class="logo"><!-- LOGO DIBUJO: <img src="assets/logo-dibujo.svg" alt="Logo dibujo [Tu Nombre]"> --><span class="ph">logo</span></div>
+    <div class="titulo">
+      <h2>Dibujo</h2>
+      <span class="sub">Trazo, ilustración y mundos hechos a mano.</span>
+      <span class="entrar">Ver portafolio de dibujo <b>&rarr;</b></span>
+    </div>
+    <a class="cover" href="./dibujo/" aria-label="Entrar al portafolio de dibujo e ilustración"></a>
+  </section>
+
+  <!-- 3 · FOTOGRAFÍA -->
+  <section class="panel p-foto" aria-label="Portafolio de fotografía">
+    <div class="arte"></div><div class="grano"></div>
+    <div class="logo"><!-- LOGO FOTO: <img src="assets/logo-foto.svg" alt="Logo fotografía [Tu Nombre]"> --><span class="ph">logo</span></div>
+    <div class="titulo">
+      <h2>Foto&shy;grafía</h2>
+      <span class="sub">Luz, instante y mirada.</span>
+      <span class="entrar">Ver portafolio de fotografía <b>&rarr;</b></span>
+    </div>
+    <a class="cover" href="./fotografia/" aria-label="Entrar al portafolio de fotografía"></a>
+  </section>
+
+</main>
+
+<header class="nombre">
+  <h1>[Tu Nombre<br>Completo]</h1>
+  <p>Diseñador, ilustrador y fotógrafo en [Ciudad]. Tres disciplinas, una sola mirada.</p>
+</header>
+
+<script>
+(function(){
+  var paneles=[].slice.call(document.querySelectorAll('.panel'));
+  var fino=matchMedia('(hover:hover) and (pointer:fine)').matches;
+  if(fino){
+    // Cursor: mueve las capas de arte (profundidad)
+    addEventListener('pointermove',function(e){
+      var x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;
+      paneles.forEach(function(p){p.style.setProperty('--mx',x.toFixed(3));p.style.setProperty('--my',y.toFixed(3))});
+    },{passive:true});
+  }else{
+    // Táctil: el panel más visible se "activa" sin necesidad de hover
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){e.target.classList.toggle('activo',e.isIntersecting)});
+    },{threshold:.6});
+    paneles.forEach(function(p){io.observe(p)});
+  }
+})();
+</script>
+</body>
+</html>
